@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Benchmark Results]]
+- [[FTS4 vs FTS5 Comparison]]
 
 ### Repository
 

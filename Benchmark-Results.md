@@ -54,3 +54,4 @@ corepack yarn mojidata-api:bench:local --output-dir /tmp/mojidata-node-sqlite-be
 
 - Benchmark tracking issue: [#14 Add comparable performance benchmarking for mojidata-api backends](https://github.com/mandel59/mojidata/issues/14)
 - `node:sqlite` backend issue: [#15 Implement a mojidata-api backend using Node.js node:sqlite and benchmark it](https://github.com/mandel59/mojidata/issues/15)
+- [[FTS4 vs FTS5 Comparison]]

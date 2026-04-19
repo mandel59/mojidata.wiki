@@ -31,6 +31,7 @@
 ## Wiki pages
 
 - [[Benchmark Results]]
+- [[FTS4 vs FTS5 Comparison]]
 
 ## Notes
 
