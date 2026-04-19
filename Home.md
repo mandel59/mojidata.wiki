@@ -35,4 +35,4 @@
 ## Notes
 
 - Current benchmark tooling lives in the private workspace `@mandel59/mojidata-api-bench`
-- Benchmark workflow documentation in the repository: [`docs/mojidata-api-benchmarks.md`](https://github.com/mandel59/mojidata/blob/main/docs/mojidata-api-benchmarks.md)
+- Benchmark tracking issue: [#14 Add comparable performance benchmarking for mojidata-api backends](https://github.com/mandel59/mojidata/issues/14)

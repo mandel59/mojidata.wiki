@@ -51,4 +51,4 @@ corepack yarn mojidata-api:bench:local --output-dir /tmp/mojidata-bench-report-2
 
 ### Related docs
 
-- Benchmark workflow in the repository: [`docs/mojidata-api-benchmarks.md`](https://github.com/mandel59/mojidata/blob/main/docs/mojidata-api-benchmarks.md)
+- Benchmark tracking issue: [#14 Add comparable performance benchmarking for mojidata-api backends](https://github.com/mandel59/mojidata/issues/14)
