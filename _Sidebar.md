@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Benchmark Results]]
 - [[FTS4 vs FTS5 Comparison]]
+- [[Cloudflare D1 Deployment]]
 
 ### Repository
 

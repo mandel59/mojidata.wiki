@@ -90,9 +90,12 @@ That is an increase of `235,520 bytes` (`+0.72%`).
 
 - These measurements use the native SQLite path (`better-sqlite3`).
 - `sql.js` is still limited to the FTS4 package because the official `sql.js` build used in this repository does not provide FTS5 support.
-- The long-query checks here support keeping FTS5 as a separate package and preferring it for native backends where available.
+- D1 imports now use the FTS5 IDS database dump generated from `@mandel59/idsdb-fts5`.
+- The long-query checks here support keeping FTS5 as a separate package and preferring it for D1 and native backends where available.
+- SQLite WASM FTS5 requirements remain tracked separately in [#32](https://github.com/mandel59/mojidata/issues/32).
 
 ## Related issues
 
-- [#13 Investigate a Cloudflare D1 backend for mojidata-api](https://github.com/mandel59/mojidata/issues/13)
-- [#18 Validate FTS5 compatibility for idsfind and, if safe, unify on a single FTS5 idsdb package](https://github.com/mandel59/mojidata/issues/18)
+- [#13 Investigate a Cloudflare D1 backend for mojidata-api](https://github.com/mandel59/mojidata/issues/13) - closed; D1 backend and Worker deployment are implemented.
+- [#18 Validate FTS5 compatibility for idsfind and, if safe, unify on a single FTS5 idsdb package](https://github.com/mandel59/mojidata/issues/18) - closed; FTS5 is kept as a separate package and used where supported.
+- [#32 Document and validate FTS5 idsfind DB requirements for sqlite-wasm backends](https://github.com/mandel59/mojidata/issues/32) - open.

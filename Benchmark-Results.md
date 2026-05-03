@@ -1,5 +1,37 @@
 # Benchmark Results
 
+## Cloudflare D1 deployment checks (2026-05-03)
+
+The standalone D1 Worker is deployed at `https://mojidata-api-d1.mandel59.workers.dev`.
+
+- Worker version ID: `8b4a5fd9-6c22-4f8b-a448-4e91c02d9b02`
+- Deployed commit: `0ac5aecc55275082f4ddb8902ec6d60c3376ca8b`
+- Deployed PR: [#38 Deploy mojidata-api D1 blue-green release](https://github.com/mandel59/mojidata/pull/38)
+- JSON responses are served with `Cache-Control: no-store`.
+
+### Live smoke checks
+
+| Route | Result | Observed time |
+| --- | --- | ---: |
+| `/api/v1/mojidata?char=漢` | 200 OK | 138.8 ms |
+| `/api/v1/ivs-list?char=漢` | 200 OK | 56.2 ms |
+| `/api/v1/idsfind?ids=日` | 200 OK | 91.8 ms |
+
+A live `unihan_fts` request for `char=漢` also returned `200 OK` in `0.101795 s` with a `470` byte response body.
+
+### D1 scan-volume check
+
+The deployed D1 database includes the generated reverse lookup table `unihan_value_ref` and the index `unihan_value_ref_ref_UCS (ref, UCS)`. The targeted `unihan_fts` lookup now uses the reverse lookup index instead of scanning the full `unihan` table.
+
+| Database path | Query plan | Rows read | SQL duration |
+| --- | --- | ---: | ---: |
+| Previous full-scan SQL | `SCAN unihan USING INDEX unihan_UCS` | 550,257 | 496.6467 ms |
+| Current indexed SQL | `SEARCH unihan_value_ref USING INDEX unihan_value_ref_ref_UCS (ref=?)` | 11 | 0.4718 ms |
+
+This confirms that the new D1 schema materially improves the scan-volume problem for this lookup. Broader D1 free-plan validation remains tracked in [#19](https://github.com/mandel59/mojidata/issues/19).
+
+See [[Cloudflare D1 Deployment]] for the active databases and blue/green deployment flow.
+
 ## mojidata-api backend benchmark (2026-04-19)
 
 This page records a local comparison between the `sql.js`, `better-sqlite3`, and `node:sqlite` backends for `mojidata-api`.
@@ -55,3 +87,4 @@ corepack yarn mojidata-api:bench:local --output-dir /tmp/mojidata-node-sqlite-be
 - Benchmark tracking issue: [#14 Add comparable performance benchmarking for mojidata-api backends](https://github.com/mandel59/mojidata/issues/14)
 - `node:sqlite` backend issue: [#15 Implement a mojidata-api backend using Node.js node:sqlite and benchmark it](https://github.com/mandel59/mojidata/issues/15)
 - [[FTS4 vs FTS5 Comparison]]
+- [[Cloudflare D1 Deployment]]
